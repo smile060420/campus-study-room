@@ -1,0 +1,33 @@
+一、运行环境
+需要 Python 3.8 或以上版本（Windows 安装时勾选 Add Python to PATH）。
+只用 Python 标准库与 SQLite，不需要安装任何第三方包，断网也能运行。
+
+二、启动
+Windows：双击 start.cmd
+macOS / Linux：终端里执行  chmod +x start.sh && ./start.sh
+然后在浏览器打开  http://127.0.0.1:8000
+首次启动会自动建库并生成演示数据，约 10 秒，控制台出现"服务已启动"即可访问。
+
+三、演示账号
+学生    student / Study123!
+管理员  admin   / Admin123!
+
+四、文件说明
+app.py          后端服务：路由、鉴权、业务编排、统计接口
+schema.sql      建库脚本：12 张表、2 个视图、7 个触发器、11 个索引
+seed.py         演示数据生成：教学楼、自习室、座位、三个月预约流水
+test_system.py  自检脚本，执行 python test_system.py 跑 70 项接口检查
+restore.py      把 SQL 备份还原成新库
+static/         前端页面：index.html 页面骨架、style.css 样式、app.js 交互与图表
+start.cmd       Windows 启动脚本
+start.sh        macOS / Linux 启动脚本
+
+五、数据库说明
+本压缩包不附带数据库文件。首次启动会在 data 目录下自动创建 study.sqlite3，
+结构与备份文件一致。
+
+六、常见问题
+端口被占用：python app.py --port 8001 换一个端口。
+想清空重来：删掉 data 目录再启动，会重新建库并灌演示数据。
+验证功能是否正常：python test_system.py，全部通过会打印"全部测试通过"。
+Windows 报 WinError 32：重建演示库时数据库被占用，先关闭另一个服务窗口或 SQLite 工具再启动。
